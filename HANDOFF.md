@@ -5,9 +5,10 @@ does, `AGENTS.md` the rules, `docs/RELEASING.md` how a release is made.
 
 ## State
 
-0.11.1 is the latest release: tag `v0.11.1` on `main`, the GitHub release with its notarized zip
-and signed `appcast.xml`, and the Homebrew cask (shreeve/homebrew-tap#237), which also links
-`shotts`; installed copies are offered each release through Sparkle. 0.11.1 gives a clicked
+0.12.0 is the latest release: tag `v0.12.0` on `main`, the GitHub release with its notarized
+`Shotts.dmg` and signed `appcast.xml`, and the Homebrew cask, which also links `shotts`, as
+`install.sh` does; installed copies are offered each release through Sparkle. 0.12.0 moved to the
+disk image, the installer, and the release script shared with the author's other apps; 0.11.1 gave a clicked
 window its whole shadow again; 0.11.0 added Fast Desktop Switching (`shotts-switcher`);
 0.10.0 was the third revamp (shreeve/shotts#71).
 `CHANGELOG.md` has every release. The website, https://shreeve.github.io/shotts/, is

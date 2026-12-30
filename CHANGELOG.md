@@ -5,7 +5,7 @@ section as the GitHub release notes and as the notes Sparkle shows in the update
 refuses to release a version that has no section here. Changes not yet released collect under
 Unreleased, whose heading becomes the version's when it ships.
 
-## 0.12.0 — Unreleased
+## 0.12.0 — 2026-12-30
 
 Installing and updating Shotts now work the same way as in the author's other Mac apps. Capturing
 and recording have not changed.
