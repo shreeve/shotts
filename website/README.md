@@ -37,8 +37,8 @@ the router as its base; locally, from `/`. It carries `.nojekyll`, since Jekyll 
 
 ## Changing it
 
-The release on offer comes from the tags, so after a release a rebuild and a commit of `dist/`
-are all the page needs.
+A release rebuilds `dist/` with its version and pushes it with the tag. Between releases, a page
+rebuilt and pushed goes live at once, so it must not offer what is not released yet.
 Words and sections are in `routes/index.rip`; the pictures in `components/mockups.rip` scale as
 one through container units (`cqw`), so a change there keeps its proportions at every width.
 Check both themes (the moon and sun in the bar) and a phone width before publishing.

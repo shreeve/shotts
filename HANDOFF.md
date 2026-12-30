@@ -12,7 +12,7 @@ window its whole shadow again; 0.11.0 added Fast Desktop Switching (`shotts-swit
 0.10.0 was the third revamp (shreeve/shotts#71).
 `CHANGELOG.md` has every release. The website, https://shreeve.github.io/shotts/, is
 one Rip page in `website/` (its README says how it is built), deployed from the committed
-`website/dist` by the Website workflow; after a release, rebuild and commit it (RELEASING). 0.10.0's release build was launched for five
+`website/dist` by the Website workflow; a release rebuilds and pushes it (RELEASING). 0.10.0's release build was launched for five
 seconds before publishing and stayed up; nothing more of it has been tried by hand. The build
 has no warnings (warnings are errors) and `swift test` passes: 160 Core tests and 130 AppKit
 tests. Shotts has only ever run on macOS 27.

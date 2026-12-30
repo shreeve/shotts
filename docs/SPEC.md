@@ -16,10 +16,10 @@ Clipboard on, a capture is on the clipboard as soon as it is taken.
 
 ## Installing
 
-Shotts comes through Homebrew or as a download. Opened from anywhere but an Applications folder
-(Downloads, the Desktop), a release asks once: "Move Shotts to your Applications folder?"
+Shotts comes through a one-command installer, through Homebrew, or as a disk image. Opened from anywhere but an Applications folder
+(the disk image, Downloads, the Desktop), a release asks once: "Move Shotts to your Applications folder?"
 Move to Applications copies it there, replacing an older copy, puts the downloaded copy in the
-Trash, and reopens it from there; without permission to write to the shared Applications folder
+Trash (one on the disk image stays there), and reopens it from there; without permission to write to the shared Applications folder
 it uses the user's own. Not Now leaves it where it is, and "Don't ask again" stops the question.
 
 ## Capturing
@@ -351,7 +351,7 @@ timer). The switch guards against accidents, not against programs the user runs:
 Shotts' settings, which such a program could change itself, as it could most of the user's.
 **Install Command-Line Tool…** in the menu links `/usr/local/bin/shotts` (asking for an
 administrator's password); it is not shown once `shotts` is installed, as the Homebrew cask
-installs it. `shotts` alone or `shotts --help` sums up what follows under the version; a
+and the installer (in `~/.local/bin`) install it. `shotts` alone or `shotts --help` sums up what follows under the version; a
 mistake is one line saying what is wrong.
 
 ```

@@ -37,19 +37,33 @@ pixels), and never captures anything you did not ask for.
 
 ## Install
 
+Shotts needs a Mac with Apple silicon running macOS 14 Sonoma or later. Pick one way; each puts
+the same `Shotts.app` in your Applications folder.
+
+**One-command installer**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/shreeve/shotts/main/install.sh | bash
+```
+
+**Homebrew**
+
 ```bash
 brew install --cask shreeve/tap/shotts
 ```
 
-Requires macOS 14 Sonoma or later on Apple silicon. Releases are signed with a Developer ID and notarized by
-Apple. Installed copies update themselves: choose **Check for Updates…** in the menu bar menu.
+**Download.** Get [`Shotts.dmg`](https://github.com/shreeve/shotts/releases/latest/download/Shotts.dmg),
+open it, and drag Shotts to Applications. This way does not put the `shotts` command on your path;
+the other two do.
+
+Releases are signed with a Developer ID and notarized by Apple. Shotts checks for updates once a
+day, and **Check for Updates…** in the menu bar menu checks now. To uninstall, run
+`brew uninstall --cask shotts`, or the installer again ending in `| bash -s -- --uninstall`.
+
 The first capture asks for Screen Recording permission, once. Three others are asked only
 when a feature first needs them: the microphone, for a recording with Microphone on; Input
 Monitoring, for a recording that shows the shortcuts pressed; and Accessibility, for a
 scrolling capture Shotts scrolls by itself or for Fast Desktop Switching.
-
-Or download `Shotts-<version>.zip` from the [latest release](https://github.com/shreeve/shotts/releases/latest)
-and open Shotts: it offers to move itself into Applications, where it can keep itself up to date.
 
 ## How it works
 
@@ -74,7 +88,7 @@ one desktop at once, without the slide, handy when switching back and forth to c
 ## Command line
 
 Turn on **Allow Command-Line Capture** in the menu bar menu, and `shotts` captures from scripts
-and terminals (the Homebrew cask installs it; otherwise choose **Install Command-Line Tool…**):
+and terminals (the installer and Homebrew install it; otherwise choose **Install Command-Line Tool…**):
 
 ```bash
 shotts list                                        # windows and displays

@@ -312,8 +312,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         ScriptRunner.isAllowed.toggle()
     }
 
-    /// Where `shotts` is looked for: Homebrew's cask puts it in its own bin, this menu in /usr/local/bin.
-    private static let toolPlaces = ["/usr/local/bin/shotts", "/opt/homebrew/bin/shotts"]
+    /// Where `shotts` is looked for: Homebrew's cask puts it in its own bin, install.sh in
+    /// ~/.local/bin, this menu in /usr/local/bin.
+    private static let toolPlaces = ["/usr/local/bin/shotts", "/opt/homebrew/bin/shotts", NSHomeDirectory() + "/.local/bin/shotts"]
 
     private static var toolIsInstalled: Bool {
         toolPlaces.contains { (try? FileManager.default.destinationOfSymbolicLink(atPath: $0)) != nil || FileManager.default.fileExists(atPath: $0) }

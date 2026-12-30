@@ -4,6 +4,8 @@ import { Hero, Recording, Scrolling } from '../components/mockups.rip'
 import { VERSION } from '../version.rip'
 
 REPO =! 'https://github.com/shreeve/shotts'
+DOWNLOAD =! 'https://github.com/shreeve/shotts/releases/latest/download/Shotts.dmg'
+INSTALL =! 'curl -fsSL https://raw.githubusercontent.com/shreeve/shotts/main/install.sh | bash'
 BREW =! 'brew install --cask shreeve/tap/shotts'
 
 STEPS =! [
@@ -38,12 +40,10 @@ RECORDING =! [
 PRIVACY =! [
   { icon: 'lock', title: 'Only what you ask', text: 'Shotts captures and records only the area you choose, only when you ask. Nothing is uploaded, and there is no account.' }
   { icon: 'shield', title: 'Permissions when needed', text: 'Screen Recording on your first capture. The microphone, Input Monitoring, and Accessibility only when you first use the feature that needs each.' }
-  { icon: 'heart', title: 'Free and open', text: 'MIT licensed, notarized by Apple, and updated through the app itself or Homebrew. Read every line on GitHub.' }
+  { icon: 'heart', title: 'Free and open', text: 'MIT licensed and notarized by Apple, and it keeps itself up to date. Read every line on GitHub.' }
 ]
 
 export Home = component
-  downloadUrl =! "#{REPO}/releases/download/v#{VERSION}/Shotts-#{VERSION}.zip"
-
   render
     div class: 'relative overflow-x-clip'
       # A soft wash of the icon's colors behind the top of the page.
@@ -64,7 +64,7 @@ export Home = component
             a href: REPO, class: 'flex size-9 items-center justify-center rounded-lg text-tertiary transition hover:bg-muted hover:text-primary', aria-label: 'Shotts on GitHub'
               Icon name: 'github', class: 'size-4.5'
             ThemeToggle
-            a href: downloadUrl, class: 'ml-2 hidden items-center gap-2 rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-on-accent shadow-sm transition hover:bg-accent-hover sm:flex'
+            a href: DOWNLOAD, class: 'ml-2 hidden items-center gap-2 rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-on-accent shadow-sm transition hover:bg-accent-hover sm:flex'
               Icon name: 'download', class: 'size-4'
               'Download'
 
@@ -83,11 +83,11 @@ export Home = component
             Kbd 'F10'
             ', drag, mark it up, and paste. Record the area as an MP4 or a GIF, or capture a whole scrolling page as one tall picture. A small utility that feels like Apple shipped it.'
           div class: 'mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row'
-            a href: downloadUrl, class: 'flex items-center gap-2.5 rounded-xl bg-accent px-6 py-3.5 font-semibold text-on-accent shadow-lg shadow-blue-brand/25 transition hover:-translate-y-0.5 hover:bg-accent-hover'
+            a href: DOWNLOAD, class: 'flex items-center gap-2.5 rounded-xl bg-accent px-6 py-3.5 font-semibold text-on-accent shadow-lg shadow-blue-brand/25 transition hover:-translate-y-0.5 hover:bg-accent-hover'
               Icon name: 'download', class: 'size-5'
               'Download for Mac'
-            div class: 'w-full max-w-md text-left sm:w-auto'
-              Command text: BREW
+            div class: 'w-full max-w-md min-w-0 text-left'
+              Command text: INSTALL
           p class: 'mt-5 text-sm text-tertiary', 'macOS 14 or later on Apple silicon · Signed and notarized by Apple · Updates itself'
 
           div class: 'mx-auto mt-16 max-w-5xl'
@@ -194,12 +194,14 @@ export Home = component
             div class: 'relative'
               img src: 'icon.svg', alt: '', class: 'mx-auto size-20 drop-shadow-xl'
               h2 class: 'mt-6 font-display text-3xl font-bold tracking-tight sm:text-4xl', 'Get Shotts. It’s free.'
-              p class: 'mx-auto mt-4 max-w-xl text-lg text-balance text-white/85', 'Download it, or install it with Homebrew. Either way it keeps itself up to date.'
+              p class: 'mx-auto mt-4 max-w-xl text-lg text-balance text-white/85', 'Download it, run the installer, or use Homebrew; however it arrives, it keeps itself up to date.'
               div class: 'mx-auto mt-10 flex max-w-xl flex-col items-center gap-4'
-                a href: downloadUrl, class: 'flex items-center gap-2.5 rounded-xl bg-white px-6 py-3.5 font-semibold text-blue-brand shadow-lg transition hover:-translate-y-0.5'
+                a href: DOWNLOAD, class: 'flex items-center gap-2.5 rounded-xl bg-white px-6 py-3.5 font-semibold text-blue-brand shadow-lg transition hover:-translate-y-0.5'
                   Icon name: 'download', class: 'size-5'
                   "Download Shotts #{VERSION}"
-                div class: 'w-full text-left'
+                div class: 'w-full min-w-0 text-left'
+                  Command text: INSTALL
+                div class: 'w-full min-w-0 text-left'
                   Command text: BREW
               p class: 'mt-6 text-sm text-white/75', 'macOS 14 Sonoma or later · Apple silicon'
 

@@ -1,9 +1,21 @@
 # Changelog
 
-What changed in each release of Shotts. `Scripts/release.sh <version>` publishes that version's
+What changed in each release of Shotts. The release script (docs/RELEASING.md) publishes that version's
 section as the GitHub release notes and as the notes Sparkle shows in the update dialog, and
 refuses to release a version that has no section here. Changes not yet released collect under
 Unreleased, whose heading becomes the version's when it ships.
+
+## 0.12.0 — Unreleased
+
+Installing and updating Shotts now work the same way as in the author's other Mac apps. Capturing
+and recording have not changed.
+
+- A one-command installer: `curl -fsSL https://raw.githubusercontent.com/shreeve/shotts/main/install.sh | bash`
+  installs the app and links the `shotts` command. End it with `| bash -s -- --uninstall` to
+  remove both.
+- Shotts comes as a disk image, `Shotts.dmg`: open it and drag Shotts to Applications. The
+  installer, Homebrew, and in-app updates use the same file.
+- Install Command-Line Tool… no longer shows once the installer has linked `shotts`.
 
 ## 0.11.1 — 2026-11-23
 

@@ -5,7 +5,7 @@ import ShottsUI
 /// On a release build's launch from anywhere but an Applications folder, offers to move Shotts
 /// there, and does it: copies the bundle in, replacing an older copy; clears the download
 /// quarantine, so macOS runs it where it is and it can update itself; puts the downloaded copy in
-/// the Trash; and reopens from Applications.
+/// the Trash, unless it is on the disk image; and reopens from Applications.
 enum MoveToApplications {
     private static let skipKey = "app.skipMoveToApplications"
 
@@ -18,7 +18,8 @@ enum MoveToApplications {
         Front.bringShotts()
         let alert = NSAlert()
         alert.messageText = "Move Shotts to your Applications folder?"
-        alert.informativeText = "There it stays put, and it can keep itself up to date. The downloaded copy goes to the Trash."
+        alert.informativeText = "There it stays put, and it can keep itself up to date."
+            + (trashable(running) == nil ? "" : " The downloaded copy goes to the Trash.")
         alert.addButton(withTitle: "Move to Applications")
         alert.addButton(withTitle: "Not Now")
         alert.showsSuppressionButton = true
@@ -57,10 +58,17 @@ enum MoveToApplications {
         // Downloaded is not installed: with the quarantine left on, macOS would run the copy from
         // a read-only stand-in where Sparkle cannot update it.
         removexattr(destination.path, "com.apple.quarantine", XATTR_NOFOLLOW)
-        if let download = originalLocation(of: running), download != destination {
+        if let download = trashable(running), download != destination {
             try? files.trashItem(at: download, resultingItemURL: nil)
         }
         reopen(destination)
+    }
+
+    /// The downloaded copy, if it can go to the Trash: not one on the disk image, which is read-only.
+    private static func trashable(_ running: URL) -> URL? {
+        guard let download = originalLocation(of: running),
+              (try? download.resourceValues(forKeys: [.volumeIsReadOnlyKey]))?.volumeIsReadOnly != true else { return nil }
+        return download
     }
 
     /// Opens the moved copy once this one has quit, since only one Shotts runs at a time.
